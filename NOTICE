@@ -1,0 +1,18 @@
+# Notices and attribution
+
+`@awesome-dsh-mods/dsh-rea` is an independent community integration. It is not
+affiliated with or endorsed by the REA authors or DeepSeek.
+
+- **REA (Reverse Engineer Anything)** — https://github.com/morluto/rea — MIT
+  License, Copyright its authors. This plugin depends on the official
+  `rea-agents@7.2.0` npm package; it does not fork or redistribute REA source or
+  binaries in this repository. The REA runtime, CLI, bridge helpers, workflow
+  skill, and its third-party notices remain inside that installed dependency.
+- **Model Context Protocol TypeScript SDK** — https://github.com/modelcontextprotocol/typescript-sdk —
+  MIT License. Used as the `@modelcontextprotocol/client` dependency for local
+  diagnostics and prompt-template rendering.
+- **DeepSeek Harness** — https://github.com/deepseek-ai/deepseek-harness.
+  Plugin APIs and MCP integration are used under their respective licenses;
+  no DeepSeek Harness code is bundled in this package.
+
+The plugin icon is original artwork for this integration.

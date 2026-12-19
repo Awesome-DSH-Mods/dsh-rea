@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "REA reverse engineering",
+    "description": "Connects the complete REA (Reverse Engineer Anything) stack to DeepSeek Harness from one install: all REA MCP tools, six guided workflow commands, the reverse-engineer-anything skill, and the bundled CLI from a pinned rea-agents 7.2.0 runtime. Tools appear as mcp__rea__* and load on demand. Check the live catalog, skill, CLI commands, and analysis-engine readiness on this plugin's page or with /rea-doctor. REA analyzes local targets with your user permissions; external engines such as Ghidra, Hopper, IDA, JADX, and Kuna are configured separately and are not bundled. Manage updates and removal through DSH Plugin Manager."
+  }
+}

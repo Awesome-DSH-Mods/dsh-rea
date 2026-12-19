@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "REA 逆向工程",
+    "description": "一次安装即可把完整的 REA（Reverse Engineer Anything）技术栈接入 DeepSeek Harness：固定版本的 rea-agents 7.2.0 运行时提供全部 REA MCP 工具、六个引导式工作流命令、reverse-engineer-anything 技能以及内置 CLI。工具以 mcp__rea__* 形式提供并按需加载。可在插件页面或通过 /rea-doctor 查看实时工具目录、技能、CLI 命令和分析引擎就绪状态。REA 以你的用户权限分析本地目标；Ghidra、Hopper、IDA、JADX、Kuna 等外部引擎需单独配置，不随插件打包。请通过 DSH 插件管理器更新或移除本插件。"
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "name": "@awesome-dsh-mods/dsh-rea",
+  "version": "1.0.0",
+  "description": "REA (Reverse Engineer Anything) for DeepSeek Harness: the pinned complete REA stack with all tools, skills, CLI, and provider diagnostics.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://github.com/Awesome-DSH-Mods/dsh-rea#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Awesome-DSH-Mods/dsh-rea.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Awesome-DSH-Mods/dsh-rea/issues"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "rea",
+    "reverse-engineering",
+    "mcp"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "bin",
+    "lib",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "engines": {
+    "node": "^24.22.3 || >=26.13.1",
+    "dsh": "^0.3.0-rc.4"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-plugin-manager"
+      ]
+    }
+  },
+  "dependencies": {
+    "@modelcontextprotocol/client": "2.4.0",
+    "rea-agents": "7.2.0"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "check": "node scripts/check.mjs"
+  }
+}

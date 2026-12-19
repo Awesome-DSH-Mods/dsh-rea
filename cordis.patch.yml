@@ -1,0 +1,38 @@
+# dsh-rea bundle layer.
+#
+# `dsh-rea-mcp` connects the pinned rea-agents@7.2.0 stdio server through the
+# official DSH MCP client. Tools stay on demand so the full catalog remains
+# registered without putting every schema in every request.
+#
+# `dsh-rea` is the optional Host adapter that supplies the bundled skill,
+# prompt workflow commands, runtime guidance, and owner-only diagnostics.
+#
+# The launcher path is resolved from the profile's own installed copy of this
+# package, never from PATH, a package runner, or a machine-specific absolute path.
+- insert:
+    - id: dsh-rea
+      name: '@awesome-dsh-mods/dsh-rea'
+    - id: dsh-rea-mcp
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: rea
+        transport: stdio
+        command: !!js process.execPath
+        args:
+          - !!js >-
+              process.getBuiltinModule('node:path').join(
+                process.getBuiltinModule('node:path').dirname(
+                  process.getBuiltinModule('node:module')
+                    .createRequire(baseUrl)
+                    .resolve('@awesome-dsh-mods/dsh-rea/package.json')
+                ),
+                'bin',
+                'mcp.mjs'
+              )
+          - mcp
+        env:
+          ELECTRON_RUN_AS_NODE: '1'
+        toolLoading: on-demand
+        toolCallTimeoutMs: 450000
+        startupTimeoutMs: 120000
+        failOnStartupError: false
