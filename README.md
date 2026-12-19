@@ -32,10 +32,11 @@ if the plugin manager asks you to. No build step or native build approval is
 required for the plugin itself.
 
 The pinned REA package and its optional dependencies are fetched during plugin
-installation (about 210 MB unpacked in the profile). If pnpm reports a pending
-build script for the optional Frida dependency, the core stack and every tool
-that does not need Frida keep working; approve that build only if you want
-Frida-backed dynamic instrumentation.
+installation (about 210 MB unpacked in the profile). DSH asks for explicit
+approval before running REA's native optional `frida` install script
+(`frida@17.31.1` with this pin). Approve it to complete the full stack,
+including Frida-backed dynamic instrumentation; DSH never runs that script
+without approval.
 
 ## What you get
 
@@ -166,6 +167,8 @@ the default remains on-demand because the complete catalog is large.
 
 ## Development and verification
 
+From the repository checkout:
+
 ```sh
 npm install --ignore-scripts   # local development copy
 npm test                       # unit, protocol, and package checks
@@ -176,8 +179,10 @@ node scripts/sync-prompts.mjs --check
 The tests exercise the real pinned REA MCP server over stdio: all 288 tool
 definitions, all six prompt templates, the retained-Evidence resource
 template, prompt rendering, the bundled skill and its reference files, the
-CLI maintenance guards, and doctor output. No analysis engine is required for
-the core test suite.
+CLI maintenance guards, doctor output, and the browser card's rendering
+states. No analysis engine is required for the core test suite. The `test/`
+and `scripts/` directories stay in the GitHub checkout and are not part of the
+packed plugin.
 
 ## License and attribution
 
